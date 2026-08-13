@@ -70,7 +70,7 @@ export function InvoicePortal({ invoice }: InvoicePortalProps) {
   async function markPaid() {
     setPaid(true);
 
-    await fetch(`/api/invoices/${payableInvoice.id}`, {
+    await fetch(`/api/invoices/${invoiceForActions.id}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -83,7 +83,7 @@ export function InvoicePortal({ invoice }: InvoicePortalProps) {
     setPaymentState("loading");
 
     try {
-      const response = await fetch(`/api/invoices/${payableInvoice.id}/pay/stripe`, {
+      const response = await fetch(`/api/invoices/${invoiceForActions.id}/pay/stripe`, {
         method: "POST",
       });
 
